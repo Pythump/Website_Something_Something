@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nutritious meals at affordable prices.">
+  <title>Budget Meals | Fresh Plate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="logo" src="assets/images/logo.svg" alt="" width="40" height="40"><span>Fresh Plate</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="bars" aria-hidden="true"></span><span>Menu</span>
+      </button>
+      <div class="header-panel" id="site-menu">
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Recipes</a></li>
+        <li><a href="budget-meals.html" aria-current="page">Budget Meals</a></li>
+        <li><a href="nutrition-tips.html">Nutrition Tips</a></li>
+        <li><a href="meal-planning.html">Meal Planning</a></li>
+        <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+        <form class="search" action="search.html" role="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search recipes" aria-label="Search recipes"></form>
+        <button class="help-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="help-panel">
+          <span class="help-mark" aria-hidden="true">?</span><span class="help-text">Help</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-title" hidden>
+    <div class="help-head">
+      <h2 id="help-title">Help for this page</h2>
+      <button class="help-close" type="button" aria-label="Close help">&times;</button>
+    </div>
+    <ul><li>Prices are estimates and change with the market and the season.</li><li>Total cost and cost per serving are shown above the ingredients.</li><li>Tick ingredients off as you shop.</li></ul>
+    <p class="help-more">Need more help?</p>
+    <ul class="help-links">
+      <li><a href="nutrition-tips.html#faq-title">Read the common questions</a></li>
+      <li><a href="about.html#contact">Contact Ferrer, Lance Andrei</a></li>
+    </ul>
+  </aside>
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div>
+        <h1>Budget Meals</h1>
+        <p>Healthy eating does not have to be expensive. Nutritious meals, grocery tips and ways to waste less food.</p>
+      </div>
+      <img class="banner" src="assets/images/banner-budget.svg" alt="" width="380" height="158">
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <header class="recipe-head">
+          <h2 id="recipe-title">Ginisang Monggo</h2>
+          <div class="meta-row">
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 40 min</span>
+            <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c2 .8 3 2.8 3 5.6"/></svg> 4 servings</span>
+            <span class="tag">Budget pick</span>
+          </div>
+        </header>
+        <div class="recipe-layout">
+          <!-- Left column -->
+          <section aria-labelledby="recipe-title">
+        <div class="video-box">
+          <!-- To add your own video: put the file in assets/videos/ and uncomment the <source> line. -->
+          <video controls preload="metadata" poster="assets/images/video-poster.svg">
+            <!-- <source src="assets/videos/your-video.mp4" type="video/mp4"> -->
+            <track kind="captions" srclang="en" label="English" src="assets/videos/captions.vtt">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="panel procedure">
+          <h2>Procedure</h2>
+          <ol>
+            <li>Boil the mung beans in 4 cups of water for 30 to 40 minutes, until soft.</li>
+            <li>In a separate pan, saute the garlic, onion and tomato in oil until soft.</li>
+            <li>Add the pork and cook until lightly browned, then stir in the fish sauce.</li>
+            <li>Pour the mixture into the beans and simmer for 10 minutes.</li>
+            <li>Add the malunggay, season with salt and pepper, and serve hot with calamansi.</li>
+          </ol>
+        </div>
+          </section>
+
+          <!-- Right column -->
+          <section aria-label="Recipe details">
+            <div class="facts cost-panel" role="list" aria-label="Cost summary">
+              <div role="listitem"><strong>&#8369;118</strong><span>Total cost</span></div>
+              <div role="listitem"><strong>&#8369;30</strong><span>Per serving</span></div>
+              <div role="listitem"><strong>4</strong><span>Servings</span></div>
+            </div>
+
+            <div class="panel description">
+              <h2>Description</h2>
+              <p>A thick, savory mung bean stew with a little pork and plenty of vegetables. The beans give protein and
+              fiber, and malunggay adds iron and vitamins, which makes this one of the best-value healthy meals around.</p>
+            </div>
+
+            <div class="panel ingredients">
+              <h2>Affordable ingredients and estimated prices</h2>
+              <div class="ingredient-cols">
+                <ul class="ingredient-list">
+                <li><label><input type="checkbox"> <span>1 cup mung beans</span><span class="price">&#8369;30</span></label></li>
+                <li><label><input type="checkbox"> <span>100 g pork cubes</span><span class="price">&#8369;45</span></label></li>
+                <li><label><input type="checkbox"> <span>3 cloves garlic</span><span class="price">&#8369;5</span></label></li>
+                <li><label><input type="checkbox"> <span>1 onion</span><span class="price">&#8369;8</span></label></li>
+                <li><label><input type="checkbox"> <span>1 tomato</span><span class="price">&#8369;10</span></label></li>
+              </ul>
+                <ul class="ingredient-list">
+                <li><label><input type="checkbox"> <span>1 cup malunggay leaves</span><span class="price">&#8369;5</span></label></li>
+                <li><label><input type="checkbox"> <span>1 tbsp cooking oil</span><span class="price">&#8369;5</span></label></li>
+                <li><label><input type="checkbox"> <span>1 tbsp fish sauce</span><span class="price">&#8369;3</span></label></li>
+                <li><label><input type="checkbox"> <span>Salt and pepper</span><span class="price">&#8369;2</span></label></li>
+                <li><label><input type="checkbox"> <span>Calamansi, to serve</span><span class="price">&#8369;5</span></label></li>
+              </ul>
+              </div>
+              <p class="note">Prices are estimates and vary by market and season.</p>
+            </div>
+
+            <div class="recipe-actions">
+              <a class="btn" href="search.html">Recipes</a>
+              <a class="btn btn-outline" href="meal-planning.html">Meal Planning</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Affordable ingredients, homemade meals</h2>
+        <div class="pair-row">
+          <figure class="figure-card"><img src="assets/images/budget-ingredients.svg" alt="Illustration of a basket of affordable vegetables, an apple and an egg" width="800" height="500"><figcaption>Affordable ingredients: vegetables, fruit and eggs from the local market.</figcaption></figure>
+          <figure class="figure-card"><img src="assets/images/budget-homemade.svg" alt="Illustration of a pot of homemade soup and a small salad bowl" width="800" height="500"><figcaption>Homemade meals: one pot can feed the whole family.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="shop-title">
+      <div class="container">
+        <h2 id="shop-title">Grocery shopping tips</h2>
+        <div class="card-grid">
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Plan before you shop</h3>
+          <p>Write a list from your weekly meal plan so you only buy what you will cook.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
+          <h3>Choose local and in season</h3>
+          <p>Produce from the local market is usually fresher and cheaper.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+          <h3>Buy beans, eggs and whole grains</h3>
+          <p>These affordable staples give protein and fiber at a low cost.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="waste-title">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2 id="waste-title">Waste less food</h2>
+            <p class="section-intro">Saving leftovers is the easiest way to lower your food bill.</p>
+          </div>
+          <ol class="steps">
+            <li><strong>Cook once, eat twice</strong><span>Make a bigger batch and turn leftovers into tomorrow's lunch.</span></li>
+            <li><strong>Store food properly</strong><span>Keep cooked food in clean, covered containers and eat it soon.</span></li>
+            <li><strong>Use the whole vegetable</strong><span>Add stems and leaves to soups, stews and stir-fries.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Fresh Plate. Not medical advice.</p>
+      <address class="footer-contact">
+        <span>Contact: Ferrer, Lance Andrei</span>
+        <a href="tel:+639343893486" aria-label="Call Ferrer, Lance Andrei at 0934-389-3486">0934-389-3486</a>
+      </address>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

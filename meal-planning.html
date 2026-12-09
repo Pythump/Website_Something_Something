@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build a weekly healthy meal plan: choose dishes for breakfast, lunch and dinner.">
+  <title>Meal Planning | Fresh Plate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img class="logo" src="assets/images/logo.svg" alt="" width="40" height="40"><span>Fresh Plate</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="bars" aria-hidden="true"></span><span>Menu</span>
+      </button>
+      <div class="header-panel" id="site-menu">
+        <nav class="main-nav" aria-label="Main">
+          <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Recipes</a></li>
+        <li><a href="budget-meals.html">Budget Meals</a></li>
+        <li><a href="nutrition-tips.html">Nutrition Tips</a></li>
+        <li><a href="meal-planning.html" aria-current="page">Meal Planning</a></li>
+        <li><a href="about.html">About Us</a></li>
+          </ul>
+        </nav>
+        <form class="search" action="search.html" role="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" name="q" placeholder="Search recipes" aria-label="Search recipes"></form>
+        <button class="help-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="help-panel">
+          <span class="help-mark" aria-hidden="true">?</span><span class="help-text">Help</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-title" hidden>
+    <div class="help-head">
+      <h2 id="help-title">Help for this page</h2>
+      <button class="help-close" type="button" aria-label="Close help">&times;</button>
+    </div>
+    <ul><li>Choose a dish from each drop-down. Costs update by themselves.</li><li>Select a bar in the cost chart to see that day's dishes.</li><li>Shuffle picks random dishes. Reset goes back to the sample week.</li></ul>
+    <p class="help-more">Need more help?</p>
+    <ul class="help-links">
+      <li><a href="nutrition-tips.html#faq-title">Read the common questions</a></li>
+      <li><a href="about.html#contact">Contact Ferrer, Lance Andrei</a></li>
+    </ul>
+  </aside>
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div>
+        <h1>Meal Planning</h1>
+        <p>Build your own week: pick dishes for breakfast, lunch and dinner and see the estimated cost.</p>
+      </div>
+      <img class="banner" src="assets/images/banner-planning.svg" alt="" width="380" height="158">
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="section" aria-labelledby="how-plan-title">
+      <div class="container">
+        <h2 id="how-plan-title">How to plan your week</h2>
+        <div class="media-row">
+          <div class="video-box">
+            <!-- To add your own video: put the file in assets/videos/ and uncomment the <source> line. -->
+            <video controls preload="metadata" poster="assets/images/video-poster.svg">
+              <!-- <source src="assets/videos/your-video.mp4" type="video/mp4"> -->
+              <track kind="captions" srclang="en" label="English" src="assets/videos/captions.vtt">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <figure class="figure-card"><img src="assets/images/meal-prep.svg" alt="Illustration of four meal prep containers lined up" width="800" height="500"><figcaption>Weekly meal preparation: cook once and portion into containers.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="planner-grid">
+          <section aria-labelledby="week-title">
+            <h2 id="week-title">Build your week</h2>
+            <p class="section-intro">Pick a dish from each drop-down. Your costs add up as you go, and your choices are saved on this device.</p>
+            <div class="hint" id="planner-hint">
+              <p><strong>Tip:</strong> use the drop-down in any cell to swap a dish. Your week is saved on this device.</p>
+              <button type="button" class="hint-close">Got it</button>
+            </div>
+            <div class="planner-tools" role="group" aria-label="Planner tools">
+              <button class="btn" type="button" id="shuffle-plan" data-tip="Pick a random dish for every meal">Shuffle my week</button>
+              <button class="btn btn-outline" type="button" id="reset-plan" data-tip="Go back to the sample week">Reset to sample</button>
+            </div>
+            <p class="plan-status" id="plan-status" role="status"></p>
+            <div class="table-wrap">
+              <table class="planner" id="planner">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-day"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Day</span></th>
+                    <th scope="col" class="col-breakfast"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Breakfast</span></th>
+                    <th scope="col" class="col-lunch"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg> Lunch</span></th>
+                    <th scope="col" class="col-dinner"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg> Dinner</span></th>
+                    <th scope="col" class="col-snack"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-8 0-7 6 .5 4 3 7 5 7 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 4.5-3 5-7 1-6-4-8-7-6z"/><path d="M12 7c0-2 1-3 3-4"/></svg> Snack</span></th>
+                    <th scope="col" class="col-cost"><span class="head-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg> Est. cost</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr data-day="Monday"><th scope="row">Monday</th><td><select class="dish-select" data-day="Monday" data-meal="breakfast" aria-label="Monday breakfast"><option value="b-oatmeal" selected>Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast">Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Monday" data-meal="lunch" aria-label="Monday lunch"><option value="l-chickensalad">Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup">Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet" selected>Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Monday" data-meal="dinner" aria-label="Monday dinner"><option value="d-chicken">Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo" selected>Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Monday" data-meal="snack" aria-label="Monday snack"><option value="s-chips" selected>Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon">Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;115</span></td></tr>
+                <tr data-day="Tuesday"><th scope="row">Tuesday</th><td><select class="dish-select" data-day="Tuesday" data-meal="breakfast" aria-label="Tuesday breakfast"><option value="b-oatmeal">Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast" selected>Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Tuesday" data-meal="lunch" aria-label="Tuesday lunch"><option value="l-chickensalad">Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup">Vegetable soup with rice</option><option value="l-monggo" selected>Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Tuesday" data-meal="dinner" aria-label="Tuesday dinner"><option value="d-chicken" selected>Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo">Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Tuesday" data-meal="snack" aria-label="Tuesday snack"><option value="s-chips">Baked sweet potato chips</option><option value="s-banana" selected>Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon">Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;135</span></td></tr>
+                <tr data-day="Wednesday"><th scope="row">Wednesday</th><td><select class="dish-select" data-day="Wednesday" data-meal="breakfast" aria-label="Wednesday breakfast"><option value="b-oatmeal" selected>Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast">Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Wednesday" data-meal="lunch" aria-label="Wednesday lunch"><option value="l-chickensalad" selected>Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup">Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Wednesday" data-meal="dinner" aria-label="Wednesday dinner"><option value="d-chicken">Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo">Ginisang monggo with malunggay</option><option value="d-talong" selected>Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Wednesday" data-meal="snack" aria-label="Wednesday snack"><option value="s-chips">Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon" selected>Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;110</span></td></tr>
+                <tr data-day="Thursday"><th scope="row">Thursday</th><td><select class="dish-select" data-day="Thursday" data-meal="breakfast" aria-label="Thursday breakfast"><option value="b-oatmeal">Oatmeal with banana</option><option value="b-omelet" selected>Veggie omelet</option><option value="b-eggtoast">Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Thursday" data-meal="lunch" aria-label="Thursday lunch"><option value="l-chickensalad">Chicken salad bowl</option><option value="l-camote" selected>Sweet potato and egg bowl</option><option value="l-vegsoup">Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Thursday" data-meal="dinner" aria-label="Thursday dinner"><option value="d-chicken">Baked chicken and vegetables</option><option value="d-sinigang" selected>Fish and vegetable sinigang</option><option value="d-monggo">Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Thursday" data-meal="snack" aria-label="Thursday snack"><option value="s-chips">Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies" selected>Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon">Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;155</span></td></tr>
+                <tr data-day="Friday"><th scope="row">Friday</th><td><select class="dish-select" data-day="Friday" data-meal="breakfast" aria-label="Friday breakfast"><option value="b-oatmeal" selected>Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast">Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Friday" data-meal="lunch" aria-label="Friday lunch"><option value="l-chickensalad">Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup" selected>Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Friday" data-meal="dinner" aria-label="Friday dinner"><option value="d-chicken">Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo">Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu" selected>Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Friday" data-meal="snack" aria-label="Friday snack"><option value="s-chips" selected>Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon">Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;115</span></td></tr>
+                <tr data-day="Saturday"><th scope="row">Saturday</th><td><select class="dish-select" data-day="Saturday" data-meal="breakfast" aria-label="Saturday breakfast"><option value="b-oatmeal">Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast">Boiled egg and wheat toast</option><option value="b-pancakes" selected>Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Saturday" data-meal="lunch" aria-label="Saturday lunch"><option value="l-chickensalad" selected>Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup">Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Saturday" data-meal="dinner" aria-label="Saturday dinner"><option value="d-chicken" selected>Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo">Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Saturday" data-meal="snack" aria-label="Saturday snack"><option value="s-chips">Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit" selected>Fresh fruit</option><option value="s-lemon">Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;155</span></td></tr>
+                <tr data-day="Sunday"><th scope="row">Sunday</th><td><select class="dish-select" data-day="Sunday" data-meal="breakfast" aria-label="Sunday breakfast"><option value="b-oatmeal">Oatmeal with banana</option><option value="b-omelet">Veggie omelet</option><option value="b-eggtoast" selected>Boiled egg and wheat toast</option><option value="b-pancakes">Banana oat pancakes</option><option value="b-camote">Sweet potato and egg plate</option><option value="b-yogurt">Yogurt with fruit</option></select></td><td><select class="dish-select" data-day="Sunday" data-meal="lunch" aria-label="Sunday lunch"><option value="l-chickensalad">Chicken salad bowl</option><option value="l-camote">Sweet potato and egg bowl</option><option value="l-vegsoup" selected>Vegetable soup with rice</option><option value="l-monggo">Ginisang monggo with rice</option><option value="l-tofu">Stir-fried vegetables with tofu</option><option value="l-talong">Tortang talong with brown rice</option><option value="l-omelet">Veggie omelet with brown rice</option></select></td><td><select class="dish-select" data-day="Sunday" data-meal="dinner" aria-label="Sunday dinner"><option value="d-chicken">Baked chicken and vegetables</option><option value="d-sinigang">Fish and vegetable sinigang</option><option value="d-monggo" selected>Ginisang monggo with malunggay</option><option value="d-talong">Tortang talong with brown rice</option><option value="d-tofu">Stir-fried vegetables with tofu</option><option value="d-tinola">Chicken tinola with vegetables</option></select></td><td><select class="dish-select" data-day="Sunday" data-meal="snack" aria-label="Sunday snack"><option value="s-chips">Baked sweet potato chips</option><option value="s-banana">Banana</option><option value="s-cookies">Banana oat cookies</option><option value="s-fruit">Fresh fruit</option><option value="s-lemon" selected>Lemon water and apple</option></select></td><td class="cost"><span class="pill" data-day-cost>&#8369;105</span></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row" colspan="5">Estimated weekly total (1 person)</th><td class="cost"><span class="pill" id="week-total" aria-live="polite">&#8369;890</span></td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="note">Costs are rough estimates for one person and vary by market. The grocery list shows a sample shopping list for the starting plan.</p>
+            <div class="recipe-actions">
+              <a class="btn" href="search.html">Browse Recipes</a>
+              <a class="btn btn-outline" href="budget-meals.html">Budget Meals</a>
+            </div>
+          </section>
+
+          <aside class="grocery card" aria-labelledby="grocery-title">
+            <h2 id="grocery-title" class="grocery-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg> Grocery list</h2>
+            <div class="grocery-group"><h3>Proteins</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox"> <span>1 kg chicken</span></label></li>
+              <li><label><input type="checkbox"> <span>1 dozen eggs</span></label></li>
+              <li><label><input type="checkbox"> <span>1 cup mung beans</span></label></li>
+              <li><label><input type="checkbox"> <span>500 g fish</span></label></li>
+              <li><label><input type="checkbox"> <span>1 block tofu</span></label></li>
+            </ul></div>
+            <div class="grocery-group"><h3>Vegetables and fruit</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox"> <span>Sweet potatoes (3)</span></label></li>
+              <li><label><input type="checkbox"> <span>Broccoli or pechay</span></label></li>
+              <li><label><input type="checkbox"> <span>Tomatoes, onions, garlic</span></label></li>
+              <li><label><input type="checkbox"> <span>Eggplant (2)</span></label></li>
+              <li><label><input type="checkbox"> <span>Bananas, apples, papaya</span></label></li>
+              <li><label><input type="checkbox"> <span>Lemons or calamansi</span></label></li>
+            </ul></div>
+            <div class="grocery-group"><h3>Grains and pantry</h3>
+            <ul class="checklist">
+              <li><label><input type="checkbox"> <span>Brown rice (3 kg)</span></label></li>
+              <li><label><input type="checkbox"> <span>Rolled oats</span></label></li>
+              <li><label><input type="checkbox"> <span>Whole wheat bread</span></label></li>
+              <li><label><input type="checkbox"> <span>Cooking or olive oil</span></label></li>
+              <li><label><input type="checkbox"> <span>Soy sauce and vinegar</span></label></li>
+            </ul></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="preview-title">
+      <div class="container">
+        <h2 id="preview-title">Your week at a glance</h2>
+        <p class="section-intro">Taller, darker bars cost more. Select a bar to see that day's dishes.</p>
+        <div class="chart-tools">
+          <button class="btn btn-outline" type="button" id="sort-bars" aria-pressed="false" data-tip="Order the bars from the most to the least expensive day">Sort by cost</button>
+          <p class="chart-legend"><span>Lower cost</span><span class="scale" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></span><span>Higher cost</span></p>
+        </div>
+        <div class="cost-chart" id="cost-chart" role="group" aria-label="Estimated cost for each day"><button type="button" class="day-bar" data-day="Monday" aria-pressed="true" aria-label="Monday, 115 pesos. Show dishes." data-tip="Monday: &#8369;115"><span class="bar-value">&#8369;115</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Mon</span></button><button type="button" class="day-bar" data-day="Tuesday" aria-pressed="false" aria-label="Tuesday, 135 pesos. Show dishes." data-tip="Tuesday: &#8369;135"><span class="bar-value">&#8369;135</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Tue</span></button><button type="button" class="day-bar" data-day="Wednesday" aria-pressed="false" aria-label="Wednesday, 110 pesos. Show dishes." data-tip="Wednesday: &#8369;110"><span class="bar-value">&#8369;110</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Wed</span></button><button type="button" class="day-bar" data-day="Thursday" aria-pressed="false" aria-label="Thursday, 155 pesos. Show dishes." data-tip="Thursday: &#8369;155"><span class="bar-value">&#8369;155</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Thu</span></button><button type="button" class="day-bar" data-day="Friday" aria-pressed="false" aria-label="Friday, 115 pesos. Show dishes." data-tip="Friday: &#8369;115"><span class="bar-value">&#8369;115</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Fri</span></button><button type="button" class="day-bar" data-day="Saturday" aria-pressed="false" aria-label="Saturday, 155 pesos. Show dishes." data-tip="Saturday: &#8369;155"><span class="bar-value">&#8369;155</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Sat</span></button><button type="button" class="day-bar" data-day="Sunday" aria-pressed="false" aria-label="Sunday, 105 pesos. Show dishes." data-tip="Sunday: &#8369;105"><span class="bar-value">&#8369;105</span><span class="bar-fill" aria-hidden="true"></span><span class="bar-day">Sun</span></button></div>
+        <h3 class="subhead" id="day-heading">Dishes for Monday</h3>
+        <div class="day-preview" id="day-preview" aria-live="polite">
+          <article class="dish-card" data-meal="breakfast">
+            <img src="assets/images/dish-oatmeal.svg" alt="" width="400" height="300">
+            <div class="dish-body"><span class="tag">Breakfast</span><h3>Oatmeal with banana</h3><p>&#8369;25</p></div>
+          </article>
+          <article class="dish-card" data-meal="lunch">
+            <img src="assets/images/dish-omelet.svg" alt="" width="400" height="300">
+            <div class="dish-body"><span class="tag">Lunch</span><h3>Veggie omelet with brown rice</h3><p>&#8369;40</p></div>
+          </article>
+          <article class="dish-card" data-meal="dinner">
+            <img src="assets/images/dish-monggo.svg" alt="" width="400" height="300">
+            <div class="dish-body"><span class="tag">Dinner</span><h3>Ginisang monggo with malunggay</h3><p>&#8369;30</p></div>
+          </article>
+          <article class="dish-card" data-meal="snack">
+            <img src="assets/images/dish-chips.svg" alt="" width="400" height="300">
+            <div class="dish-body"><span class="tag">Snack</span><h3>Baked sweet potato chips</h3><p>&#8369;20</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="diet-title">
+      <div class="container">
+        <h2 id="diet-title">Adjust the plan to your diet</h2>
+        <p class="section-intro">Use the drop-downs to match your own goals. If you have a health condition or follow a medical diet, check with a doctor or registered dietitian first.</p>
+        <div class="card-grid">
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
+          <h3>Vegetarian-friendly</h3>
+          <p>Choose monggo, tofu, tortang talong, veggie omelet and oatmeal dishes.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Higher protein</h3>
+          <p>Pick chicken, fish, egg and tofu dishes, and add beans at lunch.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+          <h3>Lower in added sugar</h3>
+          <p>Choose water, fruit and baked snacks, and skip sweet drinks.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="balanced-title">
+      <div class="container">
+        <h2 id="balanced-title">Balanced meal suggestions</h2>
+        <div class="card-grid">
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>Breakfast</h3>
+          <p>Oats or wheat toast, plus an egg or fruit.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg></div>
+          <h3>Lunch</h3>
+          <p>Half a plate of vegetables, a palm-size portion of protein and a little brown rice.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></div>
+          <h3>Dinner</h3>
+          <p>A soup or stew with vegetables, a protein and a small serving of whole grains.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="prep-title">
+      <div class="container">
+        <h2 id="prep-title">Meal preparation in four steps</h2>
+        <ol class="steps">
+          <li><strong>Check what you already have</strong><span>Look through the kitchen first so you do not buy doubles.</span></li>
+          <li><strong>Pick two or three recipes to cook in bulk</strong><span>Leftovers become lunch the next day.</span></li>
+          <li><strong>Write one grocery list</strong><span>Shop with a list and stick to it.</span></li>
+          <li><strong>Prep on one day</strong><span>Wash and chop vegetables so weekday cooking takes minutes.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Fresh Plate. Not medical advice.</p>
+      <address class="footer-contact">
+        <span>Contact: Ferrer, Lance Andrei</span>
+        <a href="tel:+639343893486" aria-label="Call Ferrer, Lance Andrei at 0934-389-3486">0934-389-3486</a>
+      </address>
+    </div>
+  </footer>
+  <script type="application/json" id="dish-data">{"b-oatmeal":{"name":"Oatmeal with banana","cost":25,"img":"dish-oatmeal.svg","meal":"breakfast"},"b-omelet":{"name":"Veggie omelet","cost":30,"img":"dish-omelet.svg","meal":"breakfast"},"b-eggtoast":{"name":"Boiled egg and wheat toast","cost":25,"img":"dish-eggtoast.svg","meal":"breakfast"},"b-pancakes":{"name":"Banana oat pancakes","cost":30,"img":"dish-pancakes.svg","meal":"breakfast"},"b-camote":{"name":"Sweet potato and egg plate","cost":28,"img":"dish-camote.svg","meal":"breakfast"},"b-yogurt":{"name":"Yogurt with fruit","cost":35,"img":"dish-yogurt.svg","meal":"breakfast"},"l-chickensalad":{"name":"Chicken salad bowl","cost":35,"img":"dish-saladchicken.svg","meal":"lunch"},"l-camote":{"name":"Sweet potato and egg bowl","cost":35,"img":"dish-camote.svg","meal":"lunch"},"l-vegsoup":{"name":"Vegetable soup with rice","cost":30,"img":"dish-vegsoup.svg","meal":"lunch"},"l-monggo":{"name":"Ginisang monggo with rice","cost":30,"img":"dish-monggo.svg","meal":"lunch"},"l-tofu":{"name":"Stir-fried vegetables with tofu","cost":40,"img":"dish-tofu.svg","meal":"lunch"},"l-talong":{"name":"Tortang talong with brown rice","cost":30,"img":"dish-talong.svg","meal":"lunch"},"l-omelet":{"name":"Veggie omelet with brown rice","cost":40,"img":"dish-omelet.svg","meal":"lunch"},"d-chicken":{"name":"Baked chicken and vegetables","cost":70,"img":"dish-bakedchicken.svg","meal":"dinner"},"d-sinigang":{"name":"Fish and vegetable sinigang","cost":70,"img":"dish-sinigang.svg","meal":"dinner"},"d-monggo":{"name":"Ginisang monggo with malunggay","cost":30,"img":"dish-monggo.svg","meal":"dinner"},"d-talong":{"name":"Tortang talong with brown rice","cost":30,"img":"dish-talong.svg","meal":"dinner"},"d-tofu":{"name":"Stir-fried vegetables with tofu","cost":40,"img":"dish-tofu.svg","meal":"dinner"},"d-tinola":{"name":"Chicken tinola with vegetables","cost":65,"img":"dish-tinola.svg","meal":"dinner"},"s-chips":{"name":"Baked sweet potato chips","cost":20,"img":"dish-chips.svg","meal":"snack"},"s-banana":{"name":"Banana","cost":10,"img":"dish-banana.svg","meal":"snack"},"s-cookies":{"name":"Banana oat cookies","cost":20,"img":"dish-cookies.svg","meal":"snack"},"s-fruit":{"name":"Fresh fruit","cost":20,"img":"dish-fruit.svg","meal":"snack"},"s-lemon":{"name":"Lemon water and apple","cost":20,"img":"dish-lemonapple.svg","meal":"snack"}}</script>
+  <script type="application/json" id="default-plan">{"Monday":["b-oatmeal","l-omelet","d-monggo","s-chips"],"Tuesday":["b-eggtoast","l-monggo","d-chicken","s-banana"],"Wednesday":["b-oatmeal","l-chickensalad","d-talong","s-lemon"],"Thursday":["b-omelet","l-camote","d-sinigang","s-cookies"],"Friday":["b-oatmeal","l-vegsoup","d-tofu","s-chips"],"Saturday":["b-pancakes","l-chickensalad","d-chicken","s-fruit"],"Sunday":["b-eggtoast","l-vegsoup","d-monggo","s-lemon"]}</script>
+  <script src="script.js"></script>
+</body>
+</html>
